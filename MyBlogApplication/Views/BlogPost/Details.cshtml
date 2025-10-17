@@ -22,8 +22,8 @@
 								{
 								<li class="list-group-item">
 									<strong>@comment.Author</strong> (@comment.CreatedAt.ToString("yyyy,MM,dd"))
-									@comment.Content
 									<p>@comment.Content</p>
+									
 								</li>
 								}
 							</ul>
@@ -44,7 +44,7 @@
 							</div>
 							<div class="mb-3">
 							<label class="form-label">Comment</label>
-							<textarea class="form-control" name="Content" required></textarea>
+							<textarea class="form-control" name="UserComments" required></textarea>
 
 							</div>
 						<button type="submit" class="btn btn-primary">Submit</button>
