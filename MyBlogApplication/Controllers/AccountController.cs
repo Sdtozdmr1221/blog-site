@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using MyBlogApplication.Data;
 using MyBlogApplication.Models;
 using System.Text;
+using Microsoft.IdentityModel.Tokens;
 
 namespace MyBlogApplication.Controllers
 {
@@ -40,7 +41,7 @@ namespace MyBlogApplication.Controllers
                 return View(model);
             }
 
-            string passwordHash = HashPasword(model.Password);
+            string passwordHash = HashPassword(model.Password);
 
             var user = new User
             {
@@ -61,11 +62,60 @@ namespace MyBlogApplication.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        private string HashPasword(string password)
+        private string HashPassword(string password)
         {
             using var sha256 = SHA256.Create();
             byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
             return Convert.ToBase64String(bytes);
+        }
+
+        public  IActionResult login()
+        {
+            return View();
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == model.Email);
+
+            if(user == null || !VerifyPassword(model.Password,user.PasswordHash))
+            {
+                ModelState.AddModelError(string.Empty, "Email ya da parola hatalı.");
+                return View(model);
+            }
+
+
+
+
+            // store session for login
+
+            HttpContext.Session.SetString("UserEmail", user.Email);
+            HttpContext.Session.SetString("UserName", user.Name);
+
+            return RedirectToAction("Index", "Home");
+
+            
+        }
+
+        private bool VerifyPassword(string EnteredPassword, string storedHashPassword)
+        {
+            return HashPassword(EnteredPassword) == storedHashPassword;
+        }
+
+        [HttpPost]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Index", "Home");
         }
     }
 }

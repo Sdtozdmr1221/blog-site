@@ -16,12 +16,24 @@ namespace MyBlogApplication.Controllers
         }
         public async Task<IActionResult> Index()
         {
+
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("UserEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+
             var blogPost = await _context.BlogPosts.Include(p => p.User)
                 .ToListAsync();
             return View(blogPost);
         }
         public IActionResult Create()
         {
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString("UserEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             return View();
         }
         [HttpPost]
@@ -29,7 +41,25 @@ namespace MyBlogApplication.Controllers
         public async Task<IActionResult> Create(BlogPost BlogDetails)
         {
 
-            BlogDetails.UserId = 1; // Hardcoded for simplicity
+            if(string.IsNullOrEmpty(HttpContext.Session.GetString("UserEmail")))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+
+
+            //BlogDetails.UserId = 1; // Hardcoded for simplicity
+
+            //login için kullanıcı detaylarını getir
+
+            string userEmail = HttpContext.Session.GetString("UserEmail");
+            
+            var UserDetails = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == userEmail);
+
+            BlogDetails.UserId = UserDetails.Id;
+
+
             ModelState.Remove("User");
             ModelState.Remove("Comments");
 
@@ -42,7 +72,7 @@ namespace MyBlogApplication.Controllers
             return View(BlogDetails);
         }
 
-        public async Task<IActionResult> Details(int Id)
+        public async Task<IActionResult> Details(int Id, string returnUrl=null)
         {
             var blogDetails = await _context.BlogPosts
                 .Include(p => p.User)
@@ -52,6 +82,8 @@ namespace MyBlogApplication.Controllers
             {
                 return NotFound();
             }
+
+            ViewBag.returnUrl = returnUrl ?? Url.Action("Index", "Home");
 
             return View(blogDetails);
         }

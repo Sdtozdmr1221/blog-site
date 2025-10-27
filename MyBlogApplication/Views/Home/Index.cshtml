@@ -1,8 +1,41 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<BlogPost>
+@{
+	ViewData["Title"] = "Home - BlogApp";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="text-center mb-4">Blog Sayfasına Hoşgeldin</h1>
+
+@if(!Model.Any())
+{
+	<p class="text-center">Post Bulunmamaktadır.</p>
+}
+else
+{
+	<div class="row">
+		@foreach (var post in Model)
+		{
+			<div class="col-md-4 d-flex justify-content-center mb-4">
+				<div class="card h-100 w-100" style="max-width:400px; height:400px;">
+					<div class="card-body d-flex flex-column">
+						<h5 class="card-title">@post.Title</h5>
+						<p class="text-muted">@post.User.Name.ToString() Tarafından @post.PublishedDate.ToString("yyyy-MM-dd") Zamanında paylaşıldı. </p>
+						<p class="card-text">
+							@if (post.Content.Length > 100)
+							{
+								@post.Content.Substring(0, 100) <text>...</text>
+							}
+							else
+							{
+								@post.Content
+							}
+
+						</p>
+						<div class="mt-auto">
+							<a asp-controller="BlogPost" asp-action="Details" asp-route-id="@post.Id" asp-route-returnUrl="@Url.Action("Index", "BlogPost")" class="btn btn-primary w-100">Devamını Oku</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+}

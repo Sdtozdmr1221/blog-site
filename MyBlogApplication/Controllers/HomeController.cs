@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MyBlogApplication.Data;
 using MyBlogApplication.Models;
 
 namespace MyBlogApplication.Controllers
@@ -7,15 +9,22 @@ namespace MyBlogApplication.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly BlogDBContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+
+        public HomeController(ILogger<HomeController> logger, BlogDBContext context)
         {
+            _context = context;
             _logger = logger;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            List<BlogPost> Posts = await _context.BlogPosts
+                .Include(p => p.User)
+                .ToListAsync();
+
+            return View(Posts);
         }
 
         public IActionResult Privacy()

@@ -14,7 +14,7 @@
 						<p>@Model.Content</p>
 					</div>
 						<hr />
-						<h3>Comments</h3>
+						<h3>Yorumlar</h3>
 						@if(Model.Comments.Any())
 						{
 							<ul class="list-group">
@@ -30,27 +30,28 @@
 						}
 						else
 						{
-						<p>No comments yet.</p>
+						<p>Henüz Yorum yok.</p>
 
 					    }
 						<hr />
-						<h4>Add a Comment</h4>
+						<h4>Bir Yorum Ekle</h4>
 						<form asp-controller="Comments" asp-action="Create" method="post">
 							<input type="hidden" name="PostId" value="@Model.Id" />
 							<div class="mb-3">
-							<label class="form-label">Your Name</label>
+							<label class="form-label">İsminiz</label>
 							<input type="text" class="form-control" name="User" required />
 
 							</div>
 							<div class="mb-3">
-							<label class="form-label">Comment</label>
+							<label class="form-label">Yorum</label>
 							<textarea class="form-control" name="UserComments" required></textarea>
 
 							</div>
-						<button type="submit" class="btn btn-primary">Submit</button>
+						<button type="submit" class="btn btn-primary">Gönder</button>
 
 						</form>
-					<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Back to Blog </a>
+
+					<a href="@ViewBag.ReturnUrl" class="btn btn-secondary">Geri</a>
 
 					</div>
 			  </div>

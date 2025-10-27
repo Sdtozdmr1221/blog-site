@@ -1,32 +1,32 @@
 ﻿@model BlogPost
 @{
 	ViewData["Title"] = "Create a New Blog Post";
-}<h2> Create Blog Post</h2>
+}<h2> Blog Oluştur</h2>
 <form asp-action="Create" method="post">
 	<div class="mb-3">
-		<label asp-for="Title" class="form-label">Title</label>
+		<label asp-for="Title" class="form-label">Başlık</label>
 		<input asp-for="Title" class="form-control" />
 		<span asp-validation-for="Title" class="text-danger"></span>
 	</div>
 
 
 	<div class="mb-3">
-		<label asp-for="Content" class="form-label">Content</label>
+		<label asp-for="Content" class="form-label">İçerik</label>
 		<textarea asp-for="Content" class="form-control" rows="5"></textarea>
 		<span asp-validation-for="Content" class="text-danger"></span>
 	</div>
 
 
 	<div class="mb-3">
-		<label asp-for="PublishedDate" class="form-label">Published Date</label>
+		<label asp-for="PublishedDate" class="form-label">Yayınlanma Tarihi</label>
 		<input asp-for="PublishedDate" type="date" class="form-control" />
 		<span asp-validation-for="PublishedDate" class="text-danger"></span>
 	</div>
 
-	<button type="submit" class="btn btn-success">Save Post</button>
+	<button type="submit" class="btn btn-success">Oluştur</button>
 	</form>
 
-<a asp-action="Index" class="btn btn-secondary" mt-3>Back to List</a>
+<a asp-action="Index" class="btn btn-secondary" mt-3>Listeye Geri Dön</a>
 
 @section Scripts {
 	@{
