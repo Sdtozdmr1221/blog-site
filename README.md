@@ -1,4 +1,4 @@
-# MyBlogApplication
+# Blogla!
 
 ## This project is a modern, full-featured personal blog application developed using ASP.NET Core MVC. It allows users to create, edit, and publish content, while also allowing visitors to comment.
 
